@@ -1,0 +1,19 @@
+package rules;
+
+import com.example.drools.model.Order;
+
+rule "Minimum investment ₹500"
+when
+  $order : Order(amount < 500)
+then
+  $order.setApproved(false);
+  $order.setReason("Minimum investment is ₹500");
+end
+
+rule "No oversell"
+when
+  $order : Order(side == "SELL", units > $order.getUserHoldings())
+then
+  $order.setApproved(false);
+  $order.setReason("Oversell not allowed");
+end

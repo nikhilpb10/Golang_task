@@ -1,0 +1,12 @@
+
+groups: 
+  - name: request.rules 
+    rules: 
+      - alert: HighRequestRate 
+        expr: rate(login_requests_total[1m]) > 0 
+        for: 10s
+        labels: 
+          severity: critical 
+        annotations: 
+          summary: "High request rate on {{ $labels.instance }}" 
+          description: "Requests exceeded 10 per minute."

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ping-app-pod
+  namespace: demo   # Your namespace
+  labels:
+    app: "ping-app"
+spec:
+  containers:   
+  - name: ping-app-container
+    image: docker.io/nikhilpb10/ping-app:v01  
+    resources:
+      limits:
+        cpu: 200m
+        memory: 500Mi
+      requests:
+        cpu: 100m
+        memory: 200Mi
+    ports:
+    - containerPort:  8080
+      name:  http
